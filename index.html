@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>알아야 지킨다 — 외국인 노동자 권리 안내</title>
+  <style>
+    /* ── 리셋 & 기본 ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:    #005B9A;
+      --blue-lt: #EAF3FB;
+      --green:   #00845A;
+      --red:     #C0392B;
+      --yellow:  #FFF3CD;
+      --gray:    #F5F6F8;
+      --text:    #1A1A2E;
+      --muted:   #6B7280;
+      --border:  #D1D5DB;
+      --radius:  12px;
+      --shadow:  0 2px 12px rgba(0,0,0,.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Malgun Gothic', '맑은 고딕', 'Noto Sans KR', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; }
+
+    /* ── 언어 숨김 제어 ──────────────────────────────────────── */
+    .lang-ko, .lang-en, .lang-vi, .lang-id { display: none; }
+    body.ko .lang-ko { display: block; }
+    body.en .lang-en { display: block; }
+    body.vi .lang-vi { display: block; }
+    body.id .lang-id { display: block; }
+    /* 인라인 언어 스팬 */
+    span.lang-ko, span.lang-en, span.lang-vi, span.lang-id { display: none; }
+    body.ko span.lang-ko { display: inline; }
+    body.en span.lang-en { display: inline; }
+    body.vi span.lang-vi { display: inline; }
+    body.id span.lang-id { display: inline; }
+
+    /* ── 상단 긴급 바 ────────────────────────────────────────── */
+    #emergency-bar {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: .85rem;
+      letter-spacing: .3px;
+    }
+    #emergency-bar a {
+      color: #FFD6D0;
+      font-weight: 700;
+      margin: 0 8px;
+    }
+    #emergency-bar a:hover { text-decoration: underline; }
+
+    /* ── 네비게이션 ──────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 60px;
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 800; color: var(--blue);
+    }
+    .nav-links { display: flex; gap: 24px; font-size: .9rem; }
+    .nav-links a { color: var(--muted); transition: color .2s; }
+    .nav-links a:hover { color: var(--blue); }
+    .lang-btns { display: flex; gap: 6px; }
+    .lang-btns button {
+      padding: 4px 10px; border-radius: 20px; border: 1.5px solid var(--border);
+      background: #fff; cursor: pointer; font-size: .8rem; font-weight: 600;
+      transition: all .2s;
+    }
+    .lang-btns button.active,
+    .lang-btns button:hover {
+      background: var(--blue); color: #fff; border-color: var(--blue);
+    }
+
+    /* ── 공통 섹션 ───────────────────────────────────────────── */
+    section { padding: 72px 5%; }
+    section:nth-child(even) { background: var(--gray); }
+    .section-label {
+      display: inline-block;
+      background: var(--blue); color: #fff;
+      font-size: .75rem; font-weight: 700; letter-spacing: 1px;
+      padding: 3px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    h2.section-title {
+      font-size: 1.9rem; font-weight: 800; color: var(--blue);
+      margin-bottom: 10px; line-height: 1.3;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem; margin-bottom: 40px;
+    }
+    .container { max-width: 1060px; margin: 0 auto; }
+
+    /* ── 히어로 ──────────────────────────────────────────────── */
+    #hero {
+      background: linear-gradient(135deg, #005B9A 0%, #00845A 100%);
+      color: #fff;
+      padding: 100px 5% 90px;
+      text-align: center;
+    }
+    #hero h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 900; letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    #hero .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      opacity: .88; margin-bottom: 36px;
+    }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 14px 32px; border-radius: 50px;
+      background: #fff; color: var(--blue);
+      font-weight: 700; font-size: 1rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 16px rgba(0,0,0,.15);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-outline {
+      padding: 14px 32px; border-radius: 50px;
+      border: 2px solid rgba(255,255,255,.7); color: #fff;
+      font-weight: 700; font-size: 1rem; transition: all .2s;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,.15); }
+
+    /* ── 권리 카드 그리드 ────────────────────────────────────── */
+    .rights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .right-card {
+      background: #fff; border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      padding: 28px 24px;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .right-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .right-card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .right-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--blue); }
+    .right-card p  { font-size: .92rem; color: var(--muted); }
+    .badge {
+      display: inline-block; margin-top: 12px;
+      background: var(--blue-lt); color: var(--blue);
+      font-size: .75rem; font-weight: 700; padding: 2px 10px; border-radius: 20px;
+    }
+
+    /* ── 경고 배너 ───────────────────────────────────────────── */
+    .alert-banner {
+      background: #FFF0F0; border: 1.5px solid #F5C6C6;
+      border-radius: var(--radius); padding: 18px 24px;
+      margin-bottom: 24px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .alert-banner .alert-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+    .alert-banner h4 { font-size: 1rem; font-weight: 700; color: var(--red); margin-bottom: 4px; }
+    .alert-banner p  { font-size: .9rem; color: #555; }
+    .alert-banner small { color: var(--muted); font-size: .8rem; }
+
+    /* ── 상황별 탭 ───────────────────────────────────────────── */
+    .tab-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .tab-btn {
+      padding: 8px 20px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; font-size: .9rem; font-weight: 600;
+      transition: all .2s; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .step-list { counter-reset: step; }
+    .step-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+    }
+    .step-item:last-child { border-bottom: none; }
+    .step-num {
+      counter-increment: step;
+      min-width: 32px; height: 32px; border-radius: 50%;
+      background: var(--blue); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700; flex-shrink: 0;
+    }
+    .step-text strong { display: block; font-size: .97rem; margin-bottom: 3px; }
+    .step-text span { font-size: .88rem; color: var(--muted); }
+    .tip-box {
+      background: var(--yellow); border-left: 4px solid #F5A623;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 18px; margin-top: 20px; font-size: .9rem;
+    }
+    .tip-box strong { color: #7A5200; }
+
+    /* ── 기관 연락처 카드 ────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .contact-card {
+      background: #fff; border-radius: var(--radius);
+      border: 1.5px solid var(--border); padding: 24px 22px;
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: box-shadow .2s;
+    }
+    .contact-card:hover { box-shadow: var(--shadow); }
+    .contact-phone {
+      font-size: 1.6rem; font-weight: 900; color: var(--green);
+      white-space: nowrap;
+    }
+    .contact-info h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .contact-info p  { font-size: .85rem; color: var(--muted); }
+    .contact-info .multilang {
+      display: inline-block; margin-top: 6px;
+      background: #E6F4EA; color: var(--green);
+      font-size: .72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px;
+    }
+
+    /* ── 다국어 탭 ───────────────────────────────────────────── */
+    .ml-tab-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .ml-tab-btn {
+      padding: 8px 20px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; font-size: .9rem; font-weight: 700;
+      transition: all .2s; color: var(--muted);
+    }
+    .ml-tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .ml-content { display: none; }
+    .ml-content.active { display: block; }
+    .ml-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    .ml-table th {
+      background: var(--blue); color: #fff;
+      font-size: .85rem; padding: 10px 14px; text-align: left;
+    }
+    .ml-table td {
+      padding: 10px 14px; font-size: .9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .ml-table tr:last-child td { border-bottom: none; }
+    .ml-table .phone-num { font-weight: 800; color: var(--green); font-size: 1rem; }
+
+    /* ── FAQ ─────────────────────────────────────────────────── */
+    .faq-item {
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      margin-bottom: 12px; overflow: hidden;
+    }
+    .faq-q {
+      padding: 18px 22px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: .97rem; background: #fff;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--gray); }
+    .faq-q .arrow { transition: transform .3s; font-size: .8rem; color: var(--muted); }
+    .faq-item.open .faq-q .arrow { transform: rotate(180deg); }
+    .faq-a {
+      display: none; padding: 0 22px 18px;
+      font-size: .92rem; color: #444; line-height: 1.8;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* ── 푸터 ────────────────────────────────────────────────── */
+    footer {
+      background: #1A1A2E; color: #9CA3AF;
+      text-align: center; padding: 40px 5%;
+      font-size: .85rem; line-height: 2;
+    }
+    footer strong { color: #fff; }
+
+    /* ── 사례 섹션 ───────────────────────────────────────────── */
+    .case-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .case-filter-btn {
+      padding: 7px 18px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: #fff;
+      cursor: pointer; font-size: .85rem; font-weight: 600;
+      transition: all .2s; color: var(--muted);
+    }
+    .case-filter-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+    .case-card {
+      background: #fff; border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .case-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+    .case-card-head {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .case-type-badge {
+      display: inline-block;
+      font-size: .72rem; font-weight: 800; letter-spacing: .5px;
+      padding: 3px 10px; border-radius: 20px;
+      white-space: nowrap;
+    }
+    .badge-wage    { background: #FFF0E0; color: #B45309; }
+    .badge-fire    { background: #FFF0F0; color: #C0392B; }
+    .badge-violence{ background: #F0F0FF; color: #4B3FA0; }
+    .badge-disc    { background: #F0FFF4; color: #166534; }
+    .badge-hours   { background: #F0F8FF; color: #1E5FA0; }
+    .case-title {
+      font-size: 1rem; font-weight: 700; color: var(--text);
+    }
+    .case-body { padding: 16px 20px; }
+    .case-row {
+      display: flex; gap: 8px; margin-bottom: 10px; font-size: .88rem;
+    }
+    .case-row:last-child { margin-bottom: 0; }
+    .case-row-label {
+      min-width: 52px; font-weight: 700; font-size: .78rem;
+      padding: 2px 0; color: var(--muted); flex-shrink: 0;
+    }
+    .case-row-text { color: #333; line-height: 1.6; }
+    .case-row.action .case-row-label { color: var(--blue); }
+    .case-row.action .case-row-text  { color: var(--blue); font-weight: 600; }
+    .case-help {
+      margin: 14px 20px 16px;
+      background: var(--blue-lt);
+      border-radius: 8px; padding: 12px 14px;
+      font-size: .83rem; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .case-help strong { color: var(--blue); }
+    .case-help a { color: var(--green); font-weight: 700; }
+    /* 필터 숨김 */
+    .case-card { display: grid; }
+    .case-card.hidden { display: none; }
+
+    /* ── nav-right 래퍼 ─────────────────────────────────────── */
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    /* ── 햄버거 버튼 (기본: 숨김) ── NAVIGATION FIX ─────────── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px; height: 18px;
+      background: none; border: none; cursor: pointer;
+      padding: 0; flex-shrink: 0;
+    }
+    .nav-hamburger span {
+      display: block; width: 100%; height: 2.5px;
+      background: var(--text); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    /* 열린 상태: X 모양 */
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* ── emergency-bar 구조 (데스크탑 기본) ─────────────────── */
+    .emergency-inner {
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+      gap: 0 4px;
+    }
+    .emergency-numbers { display: inline-flex; flex-wrap: wrap; gap: 0; }
+
+    /* ── 공유 섹션 ───────────────────────────────────────────── */
+    #share {
+      background: linear-gradient(135deg, #00845A 0%, #005B9A 100%);
+      color: #fff; text-align: center;
+      padding: 64px 5%;
+    }
+    #share h2 { font-size: 1.7rem; font-weight: 800; margin-bottom: 10px; }
+    #share p  { font-size: 1rem; opacity: .88; margin-bottom: 32px; }
+    .share-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .share-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 50px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      border: none; transition: transform .15s, box-shadow .15s;
+      min-width: 160px; justify-content: center;
+    }
+    .share-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    .share-btn-main  { background: #fff; color: var(--blue); }
+    .share-btn-copy  { background: rgba(255,255,255,.15); color: #fff; border: 2px solid rgba(255,255,255,.6); }
+    .share-btn-print { background: rgba(255,255,255,.1);  color: #fff; border: 2px solid rgba(255,255,255,.4); }
+    .share-toast {
+      display: none; margin-top: 18px;
+      background: rgba(255,255,255,.2); border-radius: 30px;
+      padding: 8px 22px; font-size: .9rem; font-weight: 600;
+    }
+    .share-toast.visible {
+      display: inline-block;
+      animation: fadeIn .3s ease;
+    }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+    .share-note { margin-top: 22px; font-size: .82rem; opacity: .7; }
+
+    /* ── 반응형 ── RESPONSIVE FIX ──────────────────────────────── */
+    @media (max-width: 768px) {
+
+      /* MOBILE FIX - 긴급 바 */
+      #emergency-bar { padding: 6px 10px; font-size: .76rem; letter-spacing: 0; }
+      .emergency-inner { flex-direction: column; gap: 3px; }
+      .emergency-numbers { justify-content: center; gap: 2px 6px; }
+      #emergency-bar a { margin: 0; font-size: .76rem; white-space: nowrap; }
+
+      /* NAVIGATION FIX - 햄버거 메뉴 */
+      nav { padding: 0 4%; height: 56px; }
+      .nav-logo { font-size: 1rem; }
+      /* NAVIGATION FIX: nav-links를 드롭다운으로 전환 */
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 56px; left: 0; right: 0;
+        background: #fff;
+        flex-direction: column;
+        gap: 0;
+        padding: 0 0 12px;
+        border-bottom: 2px solid var(--border);
+        z-index: 99;
+        box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        max-height: calc(100vh - 56px);
+        overflow-y: auto;
+      }
+      /* NAVIGATION FIX: 열린 상태 */
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 15px 5%;
+        font-size: 1rem;
+        border-bottom: 1px solid var(--gray);
+        color: var(--text);
+        display: block;
+      }
+      .nav-links a:last-child { border-bottom: none; }
+      /* NAVIGATION FIX: 햄버거 버튼 표시 */
+      .nav-hamburger { display: flex; }
+      .lang-btns { gap: 4px; }
+      .lang-btns button { padding: 3px 7px; font-size: .72rem; }
+
+      /* RESPONSIVE FIX - 히어로 */
+      #hero { padding: 56px 5% 48px; }
+      #hero h1 { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+      .hero-btns { flex-direction: column; align-items: center; gap: 10px; }
+      .btn-primary, .btn-outline {
+        width: 100%; max-width: 320px;
+        padding: 13px 20px; font-size: .95rem; text-align: center;
+        display: block;
+      }
+
+      /* RESPONSIVE FIX - 공통 섹션 */
+      section { padding: 48px 4%; }
+      h2.section-title { font-size: 1.45rem; }
+      .section-sub { font-size: .9rem; margin-bottom: 28px; }
+
+      /* RESPONSIVE FIX - 권리 카드 그리드 (1열) */
+      .rights-grid { grid-template-columns: 1fr; }
+
+      /* RESPONSIVE FIX - 경고 배너 세로 정렬 */
+      .alert-banner { flex-direction: column; gap: 8px; padding: 14px 16px; }
+
+      /* RESPONSIVE FIX - 탭 버튼 */
+      .tab-btn { padding: 7px 14px; font-size: .82rem; }
+
+      /* RESPONSIVE FIX - step-item 간격 */
+      .step-item { gap: 10px; }
+      .step-text strong { font-size: .92rem; }
+      .step-text span   { font-size: .84rem; }
+
+      /* RESPONSIVE FIX - 기관 연락처 (1열) */
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { flex-direction: column; gap: 8px; }
+      .contact-phone { font-size: 1.35rem; }
+
+      /* RESPONSIVE FIX - 다국어 테이블 */
+      .ml-table { font-size: .82rem; }
+      .ml-table th, .ml-table td { padding: 8px 10px; }
+      .ml-tab-btn { padding: 7px 14px; font-size: .82rem; }
+
+      /* RESPONSIVE FIX - 사례 카드 (1열) */
+      .case-grid { grid-template-columns: 1fr; }
+      .case-filter-btn { padding: 6px 14px; font-size: .8rem; }
+      .case-body { padding: 14px 16px; }
+      .case-help { margin: 10px 16px 14px; }
+
+      /* RESPONSIVE FIX - 공유 버튼 세로 정렬 */
+      .share-btns { flex-direction: column; align-items: center; gap: 10px; }
+      .share-btn {
+        width: 100%; max-width: 300px;
+        min-width: unset; padding: 13px 20px; font-size: .95rem;
+      }
+
+      /* RESPONSIVE FIX - FAQ */
+      .faq-q { padding: 16px; font-size: .92rem; }
+      .faq-a { padding: 0 16px 14px; padding-top: 12px; }
+
+      /* RESPONSIVE FIX - 텍스트 overflow 방지 */
+      * { word-break: keep-all; overflow-wrap: break-word; }
+    }
+
+    /* 초소형 화면 보정 (≤380px) ── MOBILE FIX */
+    @media (max-width: 380px) {
+      .lang-btns button { padding: 2px 5px; font-size: .68rem; }
+      .nav-logo { font-size: .88rem; }
+      #emergency-bar { font-size: .72rem; }
+      #emergency-bar a { font-size: .72rem; }
+      .nav-hamburger { width: 22px; height: 16px; }
+    }
+  </style>
+</head>
+<body class="ko">
+
+<!-- ── 긴급 바 ──────────────────────────────────────────────────── -->
+<div id="emergency-bar">
+  <div class="emergency-inner">
+    <span class="emergency-label">
+      <span class="lang-ko">🚨 긴급 신고:</span>
+      <span class="lang-en">🚨 Emergency:</span>
+      <span class="lang-vi">🚨 Khẩn cấp:</span>
+      <span class="lang-id">🚨 Darurat:</span>
+    </span>
+    <div class="emergency-numbers">
+      <a href="tel:1350">1350 고용노동부</a>
+      <a href="tel:112">112 경찰</a>
+      <a href="tel:1331">1331 인권위</a>
+      <a href="tel:119">119 응급</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── 네비게이션 ─────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">알아야 지킨다</div>
+  <div class="nav-links" id="nav-links">
+    <a href="#rights">
+      <span class="lang-ko">내 권리</span>
+      <span class="lang-en">My Rights</span>
+      <span class="lang-vi">Quyền của tôi</span>
+      <span class="lang-id">Hak Saya</span>
+    </a>
+    <a href="#illegal">
+      <span class="lang-ko">불법 상황</span>
+      <span class="lang-en">Illegal Acts</span>
+      <span class="lang-vi">Hành vi bất hợp pháp</span>
+      <span class="lang-id">Tindakan Ilegal</span>
+    </a>
+    <a href="#action">
+      <span class="lang-ko">대응 방법</span>
+      <span class="lang-en">How to Act</span>
+      <span class="lang-vi">Cách hành động</span>
+      <span class="lang-id">Cara Bertindak</span>
+    </a>
+    <a href="#contacts">
+      <span class="lang-ko">연락처</span>
+      <span class="lang-en">Contacts</span>
+      <span class="lang-vi">Liên hệ</span>
+      <span class="lang-id">Kontak</span>
+    </a>
+    <a href="#cases">
+      <span class="lang-ko">실제 사례</span>
+      <span class="lang-en">Cases</span>
+      <span class="lang-vi">Ví dụ</span>
+      <span class="lang-id">Kasus</span>
+    </a>
+    <a href="#faq">FAQ</a>
+    <a href="#share" style="color:var(--green);font-weight:700;">
+      <span class="lang-ko">공유하기</span>
+      <span class="lang-en">Share</span>
+      <span class="lang-vi">Chia sẻ</span>
+      <span class="lang-id">Bagikan</span>
+    </a>
+  </div>
+  <div class="nav-right">
+    <div class="lang-btns">
+      <button onclick="setLang('ko')" id="btn-ko" class="active">한국어</button>
+      <button onclick="setLang('en')" id="btn-en">EN</button>
+      <button onclick="setLang('vi')" id="btn-vi">VI</button>
+      <button onclick="setLang('id')" id="btn-id">ID</button>
+    </div>
+    <!-- NAVIGATION FIX: 모바일 햄버거 버튼 -->
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleMenu()" aria-label="메뉴 열기">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ── 히어로 ─────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <h1>
+      <span class="lang-ko">알아야 지킨다</span>
+      <span class="lang-en">Know Your Rights</span>
+      <span class="lang-vi">Biết Quyền Của Bạn</span>
+      <span class="lang-id">Kenali Hak Anda</span>
+    </h1>
+    <p class="hero-sub">
+      <span class="lang-ko">한국에서 일하는 모든 외국인 노동자의 권리를 알려드립니다.<br>국적과 체류 신분에 관계없이, 법은 여러분을 보호합니다.</span>
+      <span class="lang-en">Every foreign worker in Korea has rights.<br>Regardless of nationality or visa status, the law protects you.</span>
+      <span class="lang-vi">Mọi lao động nước ngoài tại Hàn Quốc đều có quyền lợi.<br>Bất kể quốc tịch hay tình trạng cư trú, pháp luật bảo vệ bạn.</span>
+      <span class="lang-id">Setiap pekerja asing di Korea memiliki hak.<br>Terlepas dari kewarganegaraan atau status visa, hukum melindungi Anda.</span>
+    </p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#rights">
+        <span class="lang-ko">내 권리 확인하기</span>
+        <span class="lang-en">Check My Rights</span>
+        <span class="lang-vi">Xem quyền của tôi</span>
+        <span class="lang-id">Cek Hak Saya</span>
+      </a>
+      <a class="btn-outline" href="#action">
+        <span class="lang-ko">긴급 대응 방법</span>
+        <span class="lang-en">Emergency Guide</span>
+        <span class="lang-vi">Hướng dẫn khẩn cấp</span>
+        <span class="lang-id">Panduan Darurat</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 내 권리 ─────────────────────────────────────────────────── -->
+<section id="rights">
+  <div class="container">
+    <span class="section-label">
+      <span class="lang-ko">당신의 권리</span>
+      <span class="lang-en">Your Rights</span>
+      <span class="lang-vi">Quyền của bạn</span>
+      <span class="lang-id">Hak Anda</span>
+    </span>
+    <h2 class="section-title">
+      <span class="lang-ko">한국에서 일하면 누구나 이 권리를 가집니다</span>
+      <span class="lang-en">Everyone working in Korea has these rights</span>
+      <span class="lang-vi">Ai làm việc tại Hàn Quốc cũng có những quyền này</span>
+      <span class="lang-id">Siapa pun yang bekerja di Korea memiliki hak-hak ini</span>
+    </h2>
+    <p class="section-sub">
+      <span class="lang-ko">비자 종류나 체류 신분은 관계없습니다.</span>
+      <span class="lang-en">Visa type or residency status does not matter.</span>
+      <span class="lang-vi">Loại visa hay tình trạng cư trú không quan trọng.</span>
+      <span class="lang-id">Jenis visa atau status tinggal tidak menjadi masalah.</span>
+    </p>
+    <div class="rights-grid">
+
+      <div class="right-card">
+        <div class="icon">💰</div>
+        <h3><span class="lang-ko">임금 수령 권리</span><span class="lang-en">Right to Wages</span><span class="lang-vi">Quyền nhận lương</span><span class="lang-id">Hak Menerima Upah</span></h3>
+        <p><span class="lang-ko">일한 만큼 정해진 임금을 제때 받을 권리가 있습니다.</span><span class="lang-en">You have the right to receive your agreed wages on time.</span><span class="lang-vi">Bạn có quyền nhận đúng lương đã thỏa thuận đúng hạn.</span><span class="lang-id">Anda berhak menerima upah sesuai perjanjian tepat waktu.</span></p>
+        <span class="badge">근로기준법 제43조</span>
+      </div>
+
+      <div class="right-card">
+        <div class="icon">🚫</div>
+        <h3><span class="lang-ko">부당 해고 금지</span><span class="lang-en">Protection from Unfair Dismissal</span><span class="lang-vi">Bảo vệ khỏi sa thải vô lý</span><span class="lang-id">Perlindungan dari PHK Sepihak</span></h3>
+        <p><span class="lang-ko">정당한 이유 없이 갑자기 해고되지 않을 권리가 있습니다.</span><span class="lang-en">You cannot be fired without a valid reason.</span><span class="lang-vi">Bạn không thể bị sa thải mà không có lý do chính đáng.</span><span class="lang-id">Anda tidak bisa dipecat tanpa alasan yang sah.</span></p>
+        <span class="badge">근로기준법 제23조</span>
+      </div>
+
+      <div class="right-card">
+        <div class="icon">🛡️</div>
+        <h3><span class="lang-ko">안전한 근무 환경</span><span class="lang-en">Safe Working Environment</span><span class="lang-vi">Môi trường làm việc an toàn</span><span class="lang-id">Lingkungan Kerja Aman</span></h3>
+        <p><span class="lang-ko">폭행, 폭언, 학대 없이 안전한 환경에서 일할 권리가 있습니다.</span><span class="lang-en">You have the right to work free from violence, threats, and abuse.</span><span class="lang-vi">Bạn có quyền làm việc trong môi trường không có bạo lực hay lạm dụng.</span><span class="lang-id">Anda berhak bekerja tanpa kekerasan atau pelecehan.</span></p>
+        <span class="badge">산업안전보건법</span>
+      </div>
+
+      <div class="right-card">
+        <div class="icon">⚖️</div>
+        <h3><span class="lang-ko">차별 금지</span><span class="lang-en">Non-Discrimination</span><span class="lang-vi">Không phân biệt đối xử</span><span class="lang-id">Bebas Diskriminasi</span></h3>
+        <p><span class="lang-ko">국적, 성별, 종교를 이유로 임금·복지에서 차별받지 않을 권리가 있습니다.</span><span class="lang-en">You cannot be discriminated against based on nationality, gender, or religion.</span><span class="lang-vi">Bạn không thể bị phân biệt đối xử về lương hay phúc lợi vì quốc tịch, giới tính.</span><span class="lang-id">Anda tidak boleh didiskriminasi atas dasar kewarganegaraan, jenis kelamin, atau agama.</span></p>
+        <span class="badge">근로기준법 제6조</span>
+      </div>
+
+      <div class="right-card">
+        <div class="icon">⏰</div>
+        <h3><span class="lang-ko">근로시간 보호</span><span class="lang-en">Working Hours Protection</span><span class="lang-vi">Bảo vệ giờ làm việc</span><span class="lang-id">Perlindungan Jam Kerja</span></h3>
+        <p><span class="lang-ko">하루 8시간, 주 40시간을 초과하는 근무를 강요받지 않을 권리가 있습니다.</span><span class="lang-en">You cannot be forced to work more than 8 hours a day or 40 hours a week.</span><span class="lang-vi">Bạn không thể bị ép làm quá 8 giờ/ngày hoặc 40 giờ/tuần.</span><span class="lang-id">Anda tidak boleh dipaksa bekerja lebih dari 8 jam/hari atau 40 jam/minggu.</span></p>
+        <span class="badge">근로기준법 제50조</span>
+      </div>
+
+      <div class="right-card">
+        <div class="icon">🌙</div>
+        <h3><span class="lang-ko">휴일·휴가 보장</span><span class="lang-en">Rest Day Guarantee</span><span class="lang-vi">Đảm bảo ngày nghỉ</span><span class="lang-id">Jaminan Hari Istirahat</span></h3>
+        <p><span class="lang-ko">주 1회 유급 휴일과 연차 유급휴가를 받을 권리가 있습니다.</span><span class="lang-en">You are entitled to 1 paid day off per week and annual paid leave.</span><span class="lang-vi">Bạn có quyền nghỉ phép có lương 1 ngày/tuần và nghỉ phép năm.</span><span class="lang-id">Anda berhak mendapat 1 hari libur berbayar per minggu dan cuti tahunan.</span></p>
+        <span class="badge">근로기준법 제55조</span>
+      </div>
+
+    </div>
+    <div class="tip-box" style="margin-top:28px;">
+      <strong>
+        <span class="lang-ko">⚠️ 불법 체류 상태여도 위의 권리는 동일하게 적용됩니다.</span>
+        <span class="lang-en">⚠️ These rights apply equally even if you are undocumented.</span>
+        <span class="lang-vi">⚠️ Những quyền này áp dụng ngay cả khi bạn cư trú bất hợp pháp.</span>
+        <span class="lang-id">⚠️ Hak-hak ini tetap berlaku meskipun Anda tidak memiliki dokumen.</span>
+      </strong>
+    </div>
+  </div>
+</section>
+
+<!-- ── 불법 상황 ─────────────────────────────────────────────── -->
+<section id="illegal">
+  <div class="container">
+    <span class="section-label">
+      <span class="lang-ko">불법 상황</span><span class="lang-en">Illegal Acts</span>
+      <span class="lang-vi">Hành vi bất hợp pháp</span><span class="lang-id">Tindakan Ilegal</span>
+    </span>
+    <h2 class="section-title">
+      <span class="lang-ko">이런 상황은 불법입니다</span>
+      <span class="lang-en">These situations are illegal</span>
+      <span class="lang-vi">Những tình huống này là bất hợp pháp</span>
+      <span class="lang-id">Situasi-situasi ini adalah tindakan ilegal</span>
+    </h2>
+    <p class="section-sub">
+      <span class="lang-ko">참지 마세요. 아래 상황이 발생하면 바로 대응하세요.</span>
+      <span class="lang-en">Do not stay silent. If any of these happen, take action immediately.</span>
+      <span class="lang-vi">Đừng im lặng. Nếu xảy ra những tình huống này, hãy hành động ngay.</span>
+      <span class="lang-id">Jangan diam. Jika situasi ini terjadi, segera ambil tindakan.</span>
+    </p>
+
+    <div class="alert-banner">
+      <div class="alert-icon">💸</div>
+      <div>
+        <h4><span class="lang-ko">임금 체불</span><span class="lang-en">Wage Theft</span><span class="lang-vi">Quịt lương</span><span class="lang-id">Upah Tidak Dibayar</span></h4>
+        <p><span class="lang-ko">월급날이 지나도 임금을 주지 않거나, 약속보다 적게 주는 행위</span><span class="lang-en">Not paying wages on payday or paying less than agreed</span><span class="lang-vi">Không trả lương đúng hạn hoặc trả ít hơn thỏa thuận</span><span class="lang-id">Tidak membayar upah tepat waktu atau membayar kurang dari kesepakatan</span></p>
+        <small>근로기준법 제43조 위반 → 신고: ☎ 1350</small>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <div class="alert-icon">🔨</div>
+      <div>
+        <h4><span class="lang-ko">부당 해고</span><span class="lang-en">Unfair Dismissal</span><span class="lang-vi">Sa thải vô lý</span><span class="lang-id">PHK Sepihak</span></h4>
+        <p><span class="lang-ko">정당한 이유 없이 해고하거나, 30일 전 예고 없이 해고하는 행위</span><span class="lang-en">Firing without valid reason or without 30-day notice</span><span class="lang-vi">Sa thải không có lý do hoặc không báo trước 30 ngày</span><span class="lang-id">Pemecatan tanpa alasan valid atau tanpa pemberitahuan 30 hari</span></p>
+        <small>근로기준법 제23·26조 위반 → 신고: ☎ 1350</small>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <div class="alert-icon">🤛</div>
+      <div>
+        <h4><span class="lang-ko">폭행·폭언·학대</span><span class="lang-en">Violence, Verbal Abuse, Harassment</span><span class="lang-vi">Bạo lực, lạm dụng</span><span class="lang-id">Kekerasan dan Pelecehan</span></h4>
+        <p><span class="lang-ko">신체 폭행, 욕설, 협박, 성희롱 등 모든 형태의 학대</span><span class="lang-en">Physical assault, threats, sexual harassment, verbal abuse</span><span class="lang-vi">Hành hung, đe dọa, quấy rối tình dục, lạm dụng bằng lời nói</span><span class="lang-id">Penyerangan fisik, ancaman, pelecehan seksual, pelecehan verbal</span></p>
+        <small>형법 위반 → 신고: ☎ 112 (경찰) / ☎ 1331 (인권위)</small>
+      </div>
+    </div>
+
+    <div class="alert-banner">
+      <div class="alert-icon">⚠️</div>
+      <div>
+        <h4><span class="lang-ko">여권·통장 강제 보관</span><span class="lang-en">Forced Confiscation of Passport/Bankbook</span><span class="lang-vi">Tịch thu hộ chiếu / sổ ngân hàng</span><span class="lang-id">Penyitaan Paksa Paspor / Buku Bank</span></h4>
+        <p><span class="lang-ko">고용주가 여권, 통장, 외국인등록증을 강제로 보관하는 행위</span><span class="lang-en">Employer forcibly holding your passport, bankbook, or alien registration card</span><span class="lang-vi">Chủ lao động cưỡng bức giữ hộ chiếu, sổ ngân hàng hoặc thẻ đăng ký người nước ngoài</span><span class="lang-id">Majikan secara paksa menyimpan paspor, buku bank, atau kartu registrasi orang asing</span></p>
+        <small>강제 보관 = 불법 → 신고: ☎ 1350 / ☎ 1331</small>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 대응 방법 ─────────────────────────────────────────────── -->
+<section id="action">
+  <div class="container">
+    <span class="section-label">
+      <span class="lang-ko">대응 방법</span><span class="lang-en">How to Act</span>
+      <span class="lang-vi">Cách hành động</span><span class="lang-id">Cara Bertindak</span>
+    </span>
+    <h2 class="section-title">
+      <span class="lang-ko">이렇게 대응하세요</span>
+      <span class="lang-en">Take these steps</span>
+      <span class="lang-vi">Hãy thực hiện các bước này</span>
+      <span class="lang-id">Lakukan langkah-langkah ini</span>
+    </h2>
+
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('wage')">
+        <span class="lang-ko">💸 임금 체불</span><span class="lang-en">💸 Unpaid Wages</span>
+        <span class="lang-vi">💸 Quịt lương</span><span class="lang-id">💸 Upah Tak Dibayar</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('fire')">
+        <span class="lang-ko">🔨 부당 해고</span><span class="lang-en">🔨 Unfair Dismissal</span>
+        <span class="lang-vi">🔨 Sa thải vô lý</span><span class="lang-id">🔨 PHK Sepihak</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('violence')">
+        <span class="lang-ko">🤛 폭행·학대</span><span class="lang-en">🤛 Violence</span>
+        <span class="lang-vi">🤛 Bạo lực</span><span class="lang-id">🤛 Kekerasan</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('disc')">
+        <span class="lang-ko">⚖️ 차별</span><span class="lang-en">⚖️ Discrimination</span>
+        <span class="lang-vi">⚖️ Phân biệt đối xử</span><span class="lang-id">⚖️ Diskriminasi</span>
+      </button>
+    </div>
+
+    <!-- 임금 체불 -->
+    <div id="tab-wage" class="tab-content active">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong><span class="lang-ko">증거 수집</span><span class="lang-en">Gather Evidence</span><span class="lang-vi">Thu thập bằng chứng</span><span class="lang-id">Kumpulkan Bukti</span></strong><span><span class="lang-ko">급여명세서, 통장 입금 내역, 근로계약서를 모으세요.</span><span class="lang-en">Gather pay stubs, bank records, and your employment contract.</span><span class="lang-vi">Thu thập phiếu lương, sao kê ngân hàng và hợp đồng lao động.</span><span class="lang-id">Kumpulkan slip gaji, rekening koran, dan kontrak kerja.</span></span></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong><span class="lang-ko">서면 요청</span><span class="lang-en">Written Request</span><span class="lang-vi">Yêu cầu bằng văn bản</span><span class="lang-id">Permintaan Tertulis</span></strong><span><span class="lang-ko">고용주에게 문자나 서면으로 임금 지급을 요청하세요. 문자 내용을 저장하세요.</span><span class="lang-en">Request payment in writing or by text. Save the message.</span><span class="lang-vi">Yêu cầu trả lương bằng văn bản hoặc tin nhắn. Lưu tin nhắn lại.</span><span class="lang-id">Minta pembayaran secara tertulis atau via pesan. Simpan pesannya.</span></span></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong><span class="lang-ko">고용노동부 신고 ☎ 1350</span><span class="lang-en">Report to Labor Ministry ☎ 1350</span><span class="lang-vi">Báo cáo lên Bộ Lao động ☎ 1350</span><span class="lang-id">Laporkan ke Kemenaker ☎ 1350</span></strong><span><span class="lang-ko">그래도 안 주면 고용노동부(1350)에 신고하세요. 다국어 통역이 제공됩니다.</span><span class="lang-en">If still unpaid, report to 1350. Multilingual interpretation is available.</span><span class="lang-vi">Nếu vẫn chưa trả, hãy gọi 1350. Có phiên dịch đa ngôn ngữ.</span><span class="lang-id">Jika masih belum dibayar, lapor ke 1350. Tersedia interpretasi multibahasa.</span></span></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-text"><strong><span class="lang-ko">조사 협조</span><span class="lang-en">Cooperate with Investigation</span><span class="lang-vi">Hợp tác điều tra</span><span class="lang-id">Kerja Sama Investigasi</span></strong><span><span class="lang-ko">노동청 조사관이 연락합니다. 솔직하게 상황을 설명하세요.</span><span class="lang-en">A labor inspector will contact you. Explain your situation honestly.</span><span class="lang-vi">Thanh tra lao động sẽ liên hệ. Hãy giải thích tình huống một cách trung thực.</span><span class="lang-id">Inspektur tenaga kerja akan menghubungi. Jelaskan situasi Anda dengan jujur.</span></span></div></div>
+      </div>
+      <div class="tip-box"><strong><span class="lang-ko">💡 임금 체불은 형사처벌 대상입니다. 포기하지 마세요.</span><span class="lang-en">💡 Wage theft is a criminal offense. Do not give up.</span><span class="lang-vi">💡 Không trả lương là tội hình sự. Đừng bỏ cuộc.</span><span class="lang-id">💡 Pencurian upah adalah tindak pidana. Jangan menyerah.</span></strong></div>
+    </div>
+
+    <!-- 부당 해고 -->
+    <div id="tab-fire" class="tab-content">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong><span class="lang-ko">해고 통보 보존</span><span class="lang-en">Save Dismissal Notice</span><span class="lang-vi">Lưu giữ thông báo sa thải</span><span class="lang-id">Simpan Surat Pemecatan</span></strong><span><span class="lang-ko">해고 통보를 서면이나 문자로 받아 저장하세요.</span><span class="lang-en">Receive and save your dismissal notice in writing or text.</span><span class="lang-vi">Nhận và lưu thông báo sa thải bằng văn bản hoặc tin nhắn.</span><span class="lang-id">Terima dan simpan surat pemecatan dalam bentuk tertulis atau pesan.</span></span></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong><span class="lang-ko">재직 증거 수집</span><span class="lang-en">Collect Employment Proof</span><span class="lang-vi">Thu thập bằng chứng làm việc</span><span class="lang-id">Kumpulkan Bukti Kerja</span></strong><span><span class="lang-ko">근로계약서, 출퇴근 기록, 급여 내역을 모으세요.</span><span class="lang-en">Gather your contract, attendance records, and pay history.</span><span class="lang-vi">Thu thập hợp đồng, bản ghi giờ làm, lịch sử lương.</span><span class="lang-id">Kumpulkan kontrak, catatan kehadiran, dan riwayat gaji.</span></span></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong><span class="lang-ko">3개월 이내 구제신청</span><span class="lang-en">Apply for Relief within 3 Months</span><span class="lang-vi">Nộp đơn khiếu nại trong 3 tháng</span><span class="lang-id">Ajukan Permohonan dalam 3 Bulan</span></strong><span><span class="lang-ko">해고일로부터 3개월 이내에 노동위원회에 부당해고 구제신청을 하세요.</span><span class="lang-en">File an unfair dismissal relief application with the Labor Relations Commission within 3 months of dismissal.</span><span class="lang-vi">Nộp đơn khiếu nại sa thải vô lý lên Ủy ban Quan hệ Lao động trong 3 tháng kể từ ngày bị sa thải.</span><span class="lang-id">Ajukan permohonan pemutusan hubungan kerja sepihak ke Komisi Hubungan Kerja dalam 3 bulan sejak dipecat.</span></span></div></div>
+      </div>
+      <div class="tip-box"><strong><span class="lang-ko">💡 1350에 전화해서 부당해고 구제신청 방법을 안내받으세요.</span><span class="lang-en">💡 Call 1350 to get guidance on how to file the relief application.</span><span class="lang-vi">💡 Gọi 1350 để được hướng dẫn cách nộp đơn khiếu nại.</span><span class="lang-id">💡 Hubungi 1350 untuk mendapat panduan pengajuan permohonan.</span></strong></div>
+    </div>
+
+    <!-- 폭행 -->
+    <div id="tab-violence" class="tab-content">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong><span class="lang-ko">안전한 장소로 이동</span><span class="lang-en">Move to a Safe Place</span><span class="lang-vi">Di chuyển đến nơi an toàn</span><span class="lang-id">Pergi ke Tempat Aman</span></strong><span><span class="lang-ko">즉시 안전한 장소로 이동하세요. 혼자 있지 마세요.</span><span class="lang-en">Immediately move to a safe place. Do not stay alone.</span><span class="lang-vi">Ngay lập tức di chuyển đến nơi an toàn. Đừng ở một mình.</span><span class="lang-id">Segera pergi ke tempat aman. Jangan sendirian.</span></span></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong><span class="lang-ko">경찰 신고 ☎ 112</span><span class="lang-en">Call Police ☎ 112</span><span class="lang-vi">Gọi cảnh sát ☎ 112</span><span class="lang-id">Panggil Polisi ☎ 112</span></strong><span><span class="lang-ko">경찰(112)에 신고하세요. 영어, 베트남어 등 통역 서비스가 제공됩니다.</span><span class="lang-en">Call the police at 112. Interpretation services in English, Vietnamese, etc. are available.</span><span class="lang-vi">Gọi cảnh sát 112. Có dịch vụ phiên dịch tiếng Anh, tiếng Việt, v.v.</span><span class="lang-id">Hubungi polisi di 112. Layanan interpretasi dalam bahasa Inggris, Vietnam, dll tersedia.</span></span></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong><span class="lang-ko">병원 방문 → 진단서 발급</span><span class="lang-en">Hospital Visit → Get Medical Certificate</span><span class="lang-vi">Đến bệnh viện → Lấy giấy chứng thương</span><span class="lang-id">Kunjungi Rumah Sakit → Dapatkan Surat Keterangan Dokter</span></strong><span><span class="lang-ko">병원에서 진단서를 받으세요. 중요한 법적 증거입니다.</span><span class="lang-en">Get a medical certificate. It is important legal evidence.</span><span class="lang-vi">Lấy giấy chứng thương. Đây là bằng chứng pháp lý quan trọng.</span><span class="lang-id">Dapatkan surat keterangan dokter. Ini adalah bukti hukum penting.</span></span></div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-text"><strong><span class="lang-ko">사진·녹음 저장</span><span class="lang-en">Save Photos and Recordings</span><span class="lang-vi">Lưu ảnh và bản ghi âm</span><span class="lang-id">Simpan Foto dan Rekaman</span></strong><span><span class="lang-ko">상처 사진, 현장 사진, 녹음 등을 저장하세요.</span><span class="lang-en">Take photos of injuries, the scene, and save any recordings.</span><span class="lang-vi">Chụp ảnh vết thương, hiện trường và lưu bản ghi âm.</span><span class="lang-id">Foto luka, tempat kejadian, dan simpan rekaman.</span></span></div></div>
+        <div class="step-item"><div class="step-num">5</div><div class="step-text"><strong><span class="lang-ko">인권위 진정 ☎ 1331</span><span class="lang-en">File with Human Rights Commission ☎ 1331</span><span class="lang-vi">Tố cáo lên Ủy ban Nhân quyền ☎ 1331</span><span class="lang-id">Laporkan ke Komnas HAM ☎ 1331</span></strong><span><span class="lang-ko">국가인권위원회(1331)에 진정을 넣을 수 있습니다. 신분이 보호됩니다.</span><span class="lang-en">You can file a complaint with the National Human Rights Commission at 1331. Your identity is protected.</span><span class="lang-vi">Bạn có thể tố cáo với Ủy ban Nhân quyền Quốc gia ở số 1331. Danh tính được bảo vệ.</span><span class="lang-id">Anda dapat melaporkan ke Komnas HAM di 1331. Identitas Anda dilindungi.</span></span></div></div>
+      </div>
+    </div>
+
+    <!-- 차별 -->
+    <div id="tab-disc" class="tab-content">
+      <div class="step-list">
+        <div class="step-item"><div class="step-num">1</div><div class="step-text"><strong><span class="lang-ko">차별 내용 기록</span><span class="lang-en">Document the Discrimination</span><span class="lang-vi">Ghi lại nội dung phân biệt đối xử</span><span class="lang-id">Dokumentasikan Diskriminasi</span></strong><span><span class="lang-ko">차별받은 날짜, 내용, 상황을 자세히 기록하세요.</span><span class="lang-en">Record the date, content, and context of the discrimination in detail.</span><span class="lang-vi">Ghi lại ngày, nội dung và bối cảnh của hành vi phân biệt đối xử một cách chi tiết.</span><span class="lang-id">Catat tanggal, isi, dan konteks diskriminasi secara rinci.</span></span></div></div>
+        <div class="step-item"><div class="step-num">2</div><div class="step-text"><strong><span class="lang-ko">증인 확보</span><span class="lang-en">Find Witnesses</span><span class="lang-vi">Tìm nhân chứng</span><span class="lang-id">Cari Saksi</span></strong><span><span class="lang-ko">목격자가 있으면 이름과 연락처를 메모하세요.</span><span class="lang-en">If there are witnesses, note their names and contact information.</span><span class="lang-vi">Nếu có nhân chứng, hãy ghi lại tên và thông tin liên hệ của họ.</span><span class="lang-id">Jika ada saksi, catat nama dan informasi kontak mereka.</span></span></div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-text"><strong><span class="lang-ko">국가인권위원회 진정 ☎ 1331</span><span class="lang-en">File with Human Rights Commission ☎ 1331</span><span class="lang-vi">Tố cáo lên Ủy ban Nhân quyền ☎ 1331</span><span class="lang-id">Laporkan ke Komnas HAM ☎ 1331</span></strong><span><span class="lang-ko">1331에 전화하거나 온라인으로 진정을 넣을 수 있습니다.</span><span class="lang-en">You can call 1331 or file a complaint online.</span><span class="lang-vi">Bạn có thể gọi 1331 hoặc tố cáo trực tuyến.</span><span class="lang-id">Anda bisa menghubungi 1331 atau mengajukan laporan secara online.</span></span></div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 사례로 보는 권리 침해 ─────────────────────────────────── -->
+<section id="cases">
+  <div class="container">
+    <span class="section-label">
+      <span class="lang-ko">실제 사례</span><span class="lang-en">Real Cases</span>
+      <span class="lang-vi">Ví dụ thực tế</span><span class="lang-id">Kasus Nyata</span>
+    </span>
+    <h2 class="section-title">
+      <span class="lang-ko">사례로 보는 권리 침해</span>
+      <span class="lang-en">Rights Violations — Real Case Examples</span>
+      <span class="lang-vi">Vi phạm quyền lợi — Ví dụ thực tế</span>
+      <span class="lang-id">Pelanggaran Hak — Contoh Kasus Nyata</span>
+    </h2>
+    <p class="section-sub">
+      <span class="lang-ko">아래 사례는 실제 상담 사례 유형을 바탕으로 재구성한 대표적인 예시입니다. 비슷한 상황이라면 바로 대응하세요.</span>
+      <span class="lang-en">The cases below are representative examples reconstructed from common consultation types. If your situation is similar, take action immediately.</span>
+      <span class="lang-vi">Các trường hợp dưới đây là ví dụ điển hình được tái tạo từ các loại tư vấn phổ biến. Nếu tình huống của bạn tương tự, hãy hành động ngay.</span>
+      <span class="lang-id">Kasus-kasus di bawah adalah contoh representatif yang direkonstruksi dari jenis konsultasi umum. Jika situasi Anda serupa, segera ambil tindakan.</span>
+    </p>
+
+    <!-- 필터 버튼 -->
+    <div class="case-filter">
+      <button class="case-filter-btn active" onclick="filterCase('all', this)">
+        <span class="lang-ko">전체</span><span class="lang-en">All</span>
+        <span class="lang-vi">Tất cả</span><span class="lang-id">Semua</span>
+      </button>
+      <button class="case-filter-btn" onclick="filterCase('wage', this)">💸
+        <span class="lang-ko">임금 체불</span><span class="lang-en">Unpaid Wages</span>
+        <span class="lang-vi">Quịt lương</span><span class="lang-id">Upah Tak Dibayar</span>
+      </button>
+      <button class="case-filter-btn" onclick="filterCase('fire', this)">🔨
+        <span class="lang-ko">부당 해고</span><span class="lang-en">Unfair Dismissal</span>
+        <span class="lang-vi">Sa thải vô lý</span><span class="lang-id">PHK Sepihak</span>
+      </button>
+      <button class="case-filter-btn" onclick="filterCase('violence', this)">🤛
+        <span class="lang-ko">폭행·학대</span><span class="lang-en">Violence</span>
+        <span class="lang-vi">Bạo lực</span><span class="lang-id">Kekerasan</span>
+      </button>
+      <button class="case-filter-btn" onclick="filterCase('disc', this)">⚖️
+        <span class="lang-ko">차별</span><span class="lang-en">Discrimination</span>
+        <span class="lang-vi">Phân biệt đối xử</span><span class="lang-id">Diskriminasi</span>
+      </button>
+      <button class="case-filter-btn" onclick="filterCase('hours', this)">⏰
+        <span class="lang-ko">근로시간·안전</span><span class="lang-en">Hours &amp; Safety</span>
+        <span class="lang-vi">Giờ làm &amp; An toàn</span><span class="lang-id">Jam &amp; Keselamatan</span>
+      </button>
+    </div>
+
+    <div class="case-grid">
+
+      <!-- ①  임금 체불 — 사례 1 -->
+      <div class="case-card" data-type="wage">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-wage">💸 임금 체불 · Unpaid Wages</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">2개월 월급을 한 푼도 받지 못했습니다</span>
+          <span class="lang-en">Two months of wages — never paid</span>
+          <span class="lang-vi">Hai tháng lương chưa được trả</span>
+          <span class="lang-id">Dua bulan gaji belum dibayar</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label">
+              <span class="lang-ko">상황</span><span class="lang-en">Situation</span>
+              <span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span>
+            </span>
+            <span class="case-row-text">
+              <span class="lang-ko">공장에서 2개월 일했지만 사장이 "회사 형편이 어렵다"며 계속 월급을 미뤘습니다. 문자로 물어봐도 답이 없었습니다.</span>
+              <span class="lang-en">Worked at a factory for 2 months but the employer kept delaying payment, saying the company was struggling financially. Text messages went unanswered.</span>
+              <span class="lang-vi">Làm việc tại nhà máy 2 tháng nhưng chủ cứ trì hoãn với lý do "công ty khó khăn". Nhắn tin hỏi cũng không được trả lời.</span>
+              <span class="lang-id">Bekerja di pabrik 2 bulan, majikan terus menunda pembayaran dengan alasan keuangan perusahaan sulit. Pesan teks tidak dibalas.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);">
+              <span class="lang-ko">문제</span><span class="lang-en">Problem</span>
+              <span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span>
+            </span>
+            <span class="case-row-text">
+              <span class="lang-ko">임금은 반드시 정해진 날에 지급해야 합니다. 이유를 불문하고 미루는 것은 불법입니다.</span>
+              <span class="lang-en">Wages must be paid on the agreed date. Delaying for any reason is illegal.</span>
+              <span class="lang-vi">Lương phải được trả đúng ngày. Trì hoãn với bất kỳ lý do nào đều là bất hợp pháp.</span>
+              <span class="lang-id">Upah harus dibayar pada tanggal yang disepakati. Menunda dengan alasan apapun adalah ilegal.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label">
+              <span class="lang-ko">대응</span><span class="lang-en">Action</span>
+              <span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span>
+            </span>
+            <span class="case-row-text">
+              <span class="lang-ko">통장 내역·문자 저장 → 고용노동부 1350 신고</span>
+              <span class="lang-en">Save bank records &amp; texts → Report to 1350</span>
+              <span class="lang-vi">Lưu sao kê ngân hàng &amp; tin nhắn → Gọi 1350</span>
+              <span class="lang-id">Simpan rekening koran &amp; pesan → Laporkan ke 1350</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span>
+            <strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+            <span class="lang-ko"> 고용노동부 </span><span class="lang-en"> Labor Ministry </span>
+            <span class="lang-vi"> Bộ Lao động </span><span class="lang-id"> Kemenaker </span>
+            <a href="tel:1350">☎ 1350</a>
+          </span>
+        </div>
+      </div>
+
+      <!-- ②  임금 체불 — 사례 2 -->
+      <div class="case-card" data-type="wage">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-wage">💸 임금 체불 · Unpaid Wages</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">퇴직했는데 마지막 월급과 퇴직금을 못 받았습니다</span>
+          <span class="lang-en">Left the job but final wages and severance were not paid</span>
+          <span class="lang-vi">Nghỉ việc nhưng không nhận được lương tháng cuối và trợ cấp thôi việc</span>
+          <span class="lang-id">Keluar kerja tapi gaji terakhir dan pesangon tidak dibayar</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">1년 6개월 근무 후 그만뒀는데, 마지막 달 월급은 물론 퇴직금도 주지 않습니다. 사장은 연락도 잘 안 받습니다.</span>
+              <span class="lang-en">After 1.5 years of work and resigning, the employer stopped answering calls and has not paid the final month's wages or severance.</span>
+              <span class="lang-vi">Sau 1,5 năm làm việc và nghỉ việc, chủ không bắt máy và không trả lương tháng cuối cũng như trợ cấp thôi việc.</span>
+              <span class="lang-id">Setelah bekerja 1,5 tahun dan mengundurkan diri, majikan tidak mengangkat telepon dan tidak membayar gaji terakhir maupun pesangon.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">1년 이상 근무하면 퇴직금을 받을 권리가 있습니다. 퇴직 후 14일 이내 지급이 원칙입니다.</span>
+              <span class="lang-en">Workers with 1+ year of service are entitled to severance pay, which must be paid within 14 days of leaving.</span>
+              <span class="lang-vi">Người lao động làm trên 1 năm có quyền nhận trợ cấp thôi việc, phải được trả trong 14 ngày sau khi nghỉ.</span>
+              <span class="lang-id">Pekerja dengan masa kerja lebih dari 1 tahun berhak atas pesangon, yang harus dibayar dalam 14 hari setelah keluar.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">근무기간 증거 정리 → 고용노동부 1350 진정·신고</span>
+              <span class="lang-en">Document employment period → File complaint with 1350</span>
+              <span class="lang-vi">Ghi lại bằng chứng làm việc → Nộp khiếu nại tới 1350</span>
+              <span class="lang-id">Dokumentasi masa kerja → Ajukan pengaduan ke 1350</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350</a> &nbsp;/&nbsp; <a href="tel:132">☎ 132 무료법률상담</a></span>
+        </div>
+      </div>
+
+      <!-- ③  부당 해고 — 사례 1 -->
+      <div class="case-card" data-type="fire">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-fire">🔨 부당 해고 · Unfair Dismissal</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">아파서 하루 병원에 갔더니 다음 날 해고 통보를 받았습니다</span>
+          <span class="lang-en">Took one sick day — fired the next day</span>
+          <span class="lang-vi">Nghỉ một ngày vì bệnh — hôm sau bị sa thải</span>
+          <span class="lang-id">Izin sakit sehari — keesokan harinya dipecat</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">몸이 아파 사장 허락을 받고 병원을 다녀왔습니다. 다음 날 "내일부터 나오지 않아도 된다"는 말을 들었습니다. 서면 통보도 없었습니다.</span>
+              <span class="lang-en">Got permission to see a doctor while ill. The next day was told "don't come back starting tomorrow" with no written notice.</span>
+              <span class="lang-vi">Được phép nghỉ đi khám bệnh. Hôm sau được thông báo "từ mai không cần đến nữa" mà không có văn bản.</span>
+              <span class="lang-id">Mendapat izin berobat saat sakit. Keesokan harinya diberitahu "mulai besok tidak perlu datang" tanpa surat resmi.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">병가는 정당한 이유가 됩니다. 또한 해고는 반드시 서면으로 30일 전에 통보해야 합니다.</span>
+              <span class="lang-en">Sick leave is a valid reason. Additionally, dismissal must be given in writing with 30 days' notice.</span>
+              <span class="lang-vi">Nghỉ bệnh là lý do chính đáng. Ngoài ra, sa thải phải được thông báo bằng văn bản trước 30 ngày.</span>
+              <span class="lang-id">Cuti sakit adalah alasan yang sah. Selain itu, pemecatan harus diberitahukan secara tertulis 30 hari sebelumnya.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">문자·통화 기록 보존 → 해고일로부터 3개월 이내 1350 신고 또는 노동위원회 구제신청</span>
+              <span class="lang-en">Save all messages/call logs → Report to 1350 or apply for relief within 3 months</span>
+              <span class="lang-vi">Lưu tin nhắn/nhật ký cuộc gọi → Gọi 1350 hoặc nộp đơn trong 3 tháng</span>
+              <span class="lang-id">Simpan pesan/log panggilan → Lapor ke 1350 atau ajukan dalam 3 bulan</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350</a></span>
+        </div>
+      </div>
+
+      <!-- ④  부당 해고 — 사례 2 -->
+      <div class="case-card" data-type="fire">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-fire">🔨 부당 해고 · Unfair Dismissal</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">"외국인은 비용이 많이 든다"며 한국인보다 먼저 잘렸습니다</span>
+          <span class="lang-en">Fired before Korean coworkers — told it was a cost issue</span>
+          <span class="lang-vi">Bị sa thải trước đồng nghiệp Hàn Quốc — lý do chi phí cao</span>
+          <span class="lang-id">Dipecat lebih dulu dari rekan Korea — alasan biaya tinggi</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">회사 구조조정 때 같은 부서 한국인 동료들은 유지되었는데, 외국인 직원만 먼저 해고되었습니다. 이유로 "외국인 고용 비용이 비싸다"는 말을 들었습니다.</span>
+              <span class="lang-en">During company restructuring, Korean colleagues in the same department kept their jobs while foreign workers were let go first. The stated reason was that employing foreigners is more expensive.</span>
+              <span class="lang-vi">Trong đợt tái cơ cấu, đồng nghiệp Hàn Quốc cùng bộ phận được giữ lại còn lao động nước ngoài bị sa thải trước. Lý do đưa ra là chi phí thuê người nước ngoài cao hơn.</span>
+              <span class="lang-id">Saat restrukturisasi, rekan Korea di departemen yang sama dipertahankan sementara pekerja asing dipecat lebih dulu dengan alasan biaya mempekerjakan orang asing lebih mahal.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">국적을 이유로 한 차별적 해고는 근로기준법 제6조(균등 처우) 위반입니다.</span>
+              <span class="lang-en">Dismissal based on nationality violates Article 6 of the Labor Standards Act (equal treatment).</span>
+              <span class="lang-vi">Sa thải dựa trên quốc tịch vi phạm Điều 6 Luật Tiêu chuẩn Lao động (đối xử bình đẳng).</span>
+              <span class="lang-id">PHK berdasarkan kewarganegaraan melanggar Pasal 6 UU Ketenagakerjaan (perlakuan setara).</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">해고 경위 문서화 → 1350 신고 + 국가인권위원회 1331 병행 진정 가능</span>
+              <span class="lang-en">Document dismissal process → Report to 1350 + file complaint with 1331</span>
+              <span class="lang-vi">Ghi lại quá trình sa thải → Báo cáo 1350 + tố cáo 1331</span>
+              <span class="lang-id">Dokumentasi proses pemecatan → Lapor 1350 + aduan ke 1331</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350</a> &nbsp;/&nbsp; <a href="tel:1331">☎ 1331</a></span>
+        </div>
+      </div>
+
+      <!-- ⑤  폭행·학대 — 사례 1 -->
+      <div class="case-card" data-type="violence">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-violence">🤛 폭행·학대 · Violence</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">실수했다는 이유로 공구에 맞았습니다</span>
+          <span class="lang-en">Hit with a tool after making a mistake at work</span>
+          <span class="lang-vi">Bị đánh bằng dụng cụ vì mắc lỗi trong công việc</span>
+          <span class="lang-id">Dipukul dengan alat kerja karena membuat kesalahan</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">작업 중 실수를 했다는 이유로 현장 관리자가 작업 도구로 어깨를 때렸습니다. "외국인이라 말도 못 알아듣는다"며 욕설도 했습니다.</span>
+              <span class="lang-en">A site supervisor hit the worker on the shoulder with a tool after a work mistake, also using abusive language, saying "foreigners can't even understand."</span>
+              <span class="lang-vi">Người giám sát đánh vào vai bằng dụng cụ sau khi người lao động mắc lỗi, đồng thời dùng lời lẽ xúc phạm và nói "người nước ngoài không hiểu gì cả."</span>
+              <span class="lang-id">Pengawas memukul bahu pekerja dengan alat kerja setelah terjadi kesalahan, sambil mengucapkan kata-kata kasar dan berkata "orang asing tidak mengerti apa-apa."</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">신체 폭행은 형법상 폭행죄입니다. 직장 내 괴롭힘 및 폭언도 근로기준법 위반입니다.</span>
+              <span class="lang-en">Physical assault is a criminal offense. Workplace harassment and verbal abuse also violate labor law.</span>
+              <span class="lang-vi">Hành hung là tội phạm hình sự. Quấy rối tại nơi làm việc và lạm dụng bằng lời nói cũng vi phạm luật lao động.</span>
+              <span class="lang-id">Penyerangan fisik adalah tindak pidana. Pelecehan di tempat kerja dan pelecehan verbal juga melanggar hukum ketenagakerjaan.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">안전한 곳으로 이동 → 병원 진단서 발급 → 경찰 112 신고 → 인권위 1331 진정</span>
+              <span class="lang-en">Move to safety → Get medical certificate → Call 112 → File with 1331</span>
+              <span class="lang-vi">Di chuyển an toàn → Lấy giấy chứng thương → Gọi 112 → Tố cáo 1331</span>
+              <span class="lang-id">Pindah ke tempat aman → Surat dokter → Hubungi 112 → Aduan ke 1331</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:112">☎ 112 경찰</a> &nbsp;/&nbsp; <a href="tel:1331">☎ 1331 인권위</a></span>
+        </div>
+      </div>
+
+      <!-- ⑥  폭행·학대 — 사례 2 -->
+      <div class="case-card" data-type="violence">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-violence">🤛 폭행·학대 · Violence</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">협박과 욕설로 퇴근을 못 하게 합니다</span>
+          <span class="lang-en">Threatened and verbally abused to prevent leaving work</span>
+          <span class="lang-vi">Bị đe dọa và chửi bới để không được về nhà</span>
+          <span class="lang-id">Diancam dan dicaci agar tidak bisa pulang kerja</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">매일 저녁 정해진 퇴근 시간이 지났는데도 "일이 안 끝났으면 가면 안 된다"는 협박을 받습니다. 거부하면 욕설과 해고 위협을 받습니다.</span>
+              <span class="lang-en">Every evening, after the scheduled end time, threatened with "you can't leave until the work is done." Refusing leads to verbal abuse and threats of dismissal.</span>
+              <span class="lang-vi">Mỗi buổi tối, sau giờ tan ca, bị đe dọa "chưa xong việc thì không được về." Từ chối thì bị chửi bới và đe dọa sa thải.</span>
+              <span class="lang-id">Setiap malam, setelah jam pulang, diancam "kalau belum selesai tidak boleh pulang." Menolak berarti dimarahi dan diancam dipecat.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">협박을 통한 강제 잔업은 불법입니다. 욕설·협박은 직장 내 괴롭힘(근로기준법 제76조의2)에 해당합니다.</span>
+              <span class="lang-en">Forcing overtime through threats is illegal. Verbal abuse and threats constitute workplace harassment under Article 76-2 of the Labor Standards Act.</span>
+              <span class="lang-vi">Ép tăng ca bằng đe dọa là bất hợp pháp. Chửi bới và đe dọa là hành vi quấy rối nơi làm việc theo Điều 76-2 Luật Tiêu chuẩn Lao động.</span>
+              <span class="lang-id">Memaksa lembur melalui ancaman adalah ilegal. Pelecehan verbal dan ancaman merupakan pelecehan di tempat kerja berdasarkan Pasal 76-2 UU Ketenagakerjaan.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">상황 녹음·메모 → 고용노동부 1350 신고 (직장 내 괴롭힘)</span>
+              <span class="lang-en">Record / note incidents → Report to 1350 (workplace harassment)</span>
+              <span class="lang-vi">Ghi âm / ghi chú sự việc → Báo cáo 1350 (quấy rối nơi làm việc)</span>
+              <span class="lang-id">Rekam / catat insiden → Laporkan ke 1350 (pelecehan di tempat kerja)</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350</a> &nbsp;/&nbsp; <a href="tel:1331">☎ 1331</a></span>
+        </div>
+      </div>
+
+      <!-- ⑦  차별 — 사례 1 -->
+      <div class="case-card" data-type="disc">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-disc">⚖️ 차별 · Discrimination</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">같은 일을 하는데 한국인 동료보다 임금이 훨씬 적습니다</span>
+          <span class="lang-en">Same work, but paid much less than Korean coworkers</span>
+          <span class="lang-vi">Làm cùng công việc nhưng lương thấp hơn đồng nghiệp Hàn Quốc nhiều</span>
+          <span class="lang-id">Pekerjaan sama tapi gaji jauh lebih rendah dari rekan Korea</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">같은 부서에서 같은 업무를 하는 한국인 동료보다 월 30만 원 적게 받고 있습니다. 이유를 물으면 "외국인은 원래 그렇다"는 말만 돌아옵니다.</span>
+              <span class="lang-en">Paid ₩300,000 less per month than a Korean colleague in the same department doing the same work. When asked why, the answer is "that's just how it is for foreigners."</span>
+              <span class="lang-vi">Lương thấp hơn 300.000 won/tháng so với đồng nghiệp Hàn Quốc cùng bộ phận, cùng công việc. Hỏi lý do thì nhận được câu trả lời "người nước ngoài thì như vậy thôi."</span>
+              <span class="lang-id">Digaji 300.000 won lebih rendah per bulan dari rekan Korea di departemen yang sama dengan pekerjaan yang sama. Saat ditanya alasannya dijawab "memang begitu untuk orang asing."</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">국적을 이유로 한 임금 차별은 근로기준법 제6조 위반입니다.</span>
+              <span class="lang-en">Wage discrimination based on nationality violates Article 6 of the Labor Standards Act.</span>
+              <span class="lang-vi">Phân biệt tiền lương dựa trên quốc tịch vi phạm Điều 6 Luật Tiêu chuẩn Lao động.</span>
+              <span class="lang-id">Diskriminasi upah berdasarkan kewarganegaraan melanggar Pasal 6 UU Ketenagakerjaan.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">급여 내역 보관 → 국가인권위원회 1331 진정 또는 고용노동부 1350 신고</span>
+              <span class="lang-en">Keep pay records → File with 1331 (Human Rights) or 1350 (Labor)</span>
+              <span class="lang-vi">Lưu giữ hồ sơ lương → Tố cáo 1331 hoặc báo cáo 1350</span>
+              <span class="lang-id">Simpan catatan gaji → Aduan ke 1331 atau lapor ke 1350</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1331">☎ 1331 인권위</a> &nbsp;/&nbsp; <a href="tel:1350">☎ 1350</a></span>
+        </div>
+      </div>
+
+      <!-- ⑧  차별 — 사례 2 -->
+      <div class="case-card" data-type="disc">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-disc">⚖️ 차별 · Discrimination</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">기숙사·식사를 한국인과 다르게 제공받습니다</span>
+          <span class="lang-en">Provided with inferior housing and meals compared to Korean workers</span>
+          <span class="lang-vi">Ký túc xá và bữa ăn kém hơn so với lao động Hàn Quốc</span>
+          <span class="lang-id">Asrama dan makanan lebih buruk dibanding pekerja Korea</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">한국인 직원은 회사 기숙사에서 지내는데, 외국인 노동자는 노후된 컨테이너 숙소를 배정받았습니다. 식사도 다른 메뉴가 제공됩니다.</span>
+              <span class="lang-en">Korean employees stay in company dormitories while foreign workers are assigned to old container housing. Different meals are also served.</span>
+              <span class="lang-vi">Nhân viên Hàn Quốc ở ký túc xá công ty trong khi lao động nước ngoài được phân bổ nhà container cũ nát. Bữa ăn cũng khác nhau.</span>
+              <span class="lang-id">Karyawan Korea tinggal di asrama perusahaan sementara pekerja asing ditempatkan di kontainer tua. Makanan yang disajikan pun berbeda.</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">복지 혜택에서의 국적 차별은 근로기준법 제6조 위반입니다.</span>
+              <span class="lang-en">Nationality-based discrimination in welfare benefits violates Article 6 of the Labor Standards Act.</span>
+              <span class="lang-vi">Phân biệt đối xử về phúc lợi dựa trên quốc tịch vi phạm Điều 6 Luật Tiêu chuẩn Lao động.</span>
+              <span class="lang-id">Diskriminasi tunjangan kesejahteraan berdasarkan kewarganegaraan melanggar Pasal 6 UU Ketenagakerjaan.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">사진·기록으로 차별 상황 보관 → 국가인권위원회 1331 진정</span>
+              <span class="lang-en">Document with photos &amp; records → File complaint with 1331</span>
+              <span class="lang-vi">Chụp ảnh và ghi lại tình huống → Tố cáo 1331</span>
+              <span class="lang-id">Dokumentasi dengan foto &amp; catatan → Aduan ke 1331</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1331">☎ 1331 국가인권위원회</a></span>
+        </div>
+      </div>
+
+      <!-- ⑨  근로시간·안전 — 사례 1 -->
+      <div class="case-card" data-type="hours">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-hours">⏰ 근로시간·안전 · Hours &amp; Safety</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">하루 12시간 이상 일하고, 휴게 시간도 없습니다</span>
+          <span class="lang-en">Working 12+ hours a day with no breaks</span>
+          <span class="lang-vi">Làm việc hơn 12 giờ/ngày và không có giờ nghỉ giải lao</span>
+          <span class="lang-id">Bekerja lebih dari 12 jam sehari tanpa waktu istirahat</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">농장에서 새벽 5시부터 저녁 7시까지 일합니다. 점심 시간도 일하면서 빨리 먹습니다. 쉬겠다고 하면 "일이 많아서 안 된다"는 말을 듣습니다.</span>
+              <span class="lang-en">Works from 5 AM to 7 PM on a farm. Lunch is eaten quickly while working. Asking for a break is met with "too much work to stop."</span>
+              <span class="lang-vi">Làm việc từ 5 giờ sáng đến 7 giờ tối tại trang trại. Bữa trưa ăn vội trong lúc làm việc. Xin nghỉ bị từ chối với lý do "công việc nhiều quá."</span>
+              <span class="lang-id">Bekerja dari pukul 5 pagi hingga 7 malam di pertanian. Makan siang sambil bekerja dengan cepat. Meminta istirahat dijawab "terlalu banyak pekerjaan."</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">법정 근로시간(1일 8시간, 주 40시간) 초과는 불법입니다. 4시간 근무마다 30분 이상 휴게 시간이 보장되어야 합니다.</span>
+              <span class="lang-en">Exceeding legal working hours (8h/day, 40h/week) is illegal. A 30-minute break must be given for every 4 hours worked.</span>
+              <span class="lang-vi">Vượt giờ làm pháp lý (8h/ngày, 40h/tuần) là bất hợp pháp. Phải được nghỉ ít nhất 30 phút sau mỗi 4 giờ làm việc.</span>
+              <span class="lang-id">Melebihi jam kerja legal (8j/hari, 40j/minggu) adalah ilegal. Istirahat minimal 30 menit harus diberikan setiap 4 jam kerja.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">매일 출퇴근 시간 메모 → 고용노동부 1350 신고 (초과근무 수당 청구 가능)</span>
+              <span class="lang-en">Note daily start/end times → Report to 1350 (overtime pay claimable)</span>
+              <span class="lang-vi">Ghi chú giờ vào/ra hằng ngày → Báo cáo 1350 (có thể đòi tiền tăng ca)</span>
+              <span class="lang-id">Catat jam masuk/pulang harian → Lapor ke 1350 (bisa klaim upah lembur)</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350 고용노동부</a></span>
+        </div>
+      </div>
+
+      <!-- ⑩  근로시간·안전 — 사례 2 -->
+      <div class="case-card" data-type="hours">
+        <div class="case-card-head">
+          <span class="case-type-badge badge-hours">⏰ 근로시간·안전 · Hours &amp; Safety</span>
+        </div>
+        <div class="case-title" style="padding:14px 20px 0;">
+          <span class="lang-ko">안전 장비 없이 위험한 작업을 하도록 강요받습니다</span>
+          <span class="lang-en">Forced to do hazardous work without safety equipment</span>
+          <span class="lang-vi">Bị ép làm công việc nguy hiểm mà không có thiết bị bảo hộ</span>
+          <span class="lang-id">Dipaksa melakukan pekerjaan berbahaya tanpa alat keselamatan</span>
+        </div>
+        <div class="case-body">
+          <div class="case-row">
+            <span class="case-row-label"><span class="lang-ko">상황</span><span class="lang-en">Situation</span><span class="lang-vi">Tình huống</span><span class="lang-id">Situasi</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">높은 곳에서 작업하는데 안전 벨트와 헬멧이 제공되지 않습니다. 요청하면 "한국 사람들은 그냥 한다"며 무시합니다.</span>
+              <span class="lang-en">Required to work at heights but safety harnesses and helmets are not provided. Requests are dismissed with "Korean workers do it without them."</span>
+              <span class="lang-vi">Phải làm việc trên cao nhưng không được cung cấp dây an toàn và mũ bảo hiểm. Yêu cầu bị bỏ qua với lý do "người Hàn Quốc cũng làm vậy."</span>
+              <span class="lang-id">Harus bekerja di ketinggian tanpa tali pengaman dan helm. Permintaan diabaikan dengan "orang Korea juga melakukannya."</span>
+            </span>
+          </div>
+          <div class="case-row">
+            <span class="case-row-label" style="color:var(--red);"><span class="lang-ko">문제</span><span class="lang-en">Problem</span><span class="lang-vi">Vấn đề</span><span class="lang-id">Masalah</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">사업주는 안전 장비를 반드시 제공해야 합니다. 산업안전보건법 위반이며, 사고 발생 시 산업재해 보상을 받을 수 있습니다.</span>
+              <span class="lang-en">Employers are required by law to provide safety equipment (Industrial Safety and Health Act). Workers can claim industrial accident compensation if injured.</span>
+              <span class="lang-vi">Chủ lao động bắt buộc phải cung cấp thiết bị an toàn theo Luật An toàn và Sức khỏe Công nghiệp. Người lao động có thể yêu cầu bồi thường tai nạn lao động nếu bị thương.</span>
+              <span class="lang-id">Pengusaha wajib menyediakan alat keselamatan berdasarkan UU Keselamatan dan Kesehatan Industri. Pekerja bisa mengklaim kompensasi kecelakaan kerja jika terluka.</span>
+            </span>
+          </div>
+          <div class="case-row action">
+            <span class="case-row-label"><span class="lang-ko">대응</span><span class="lang-en">Action</span><span class="lang-vi">Hành động</span><span class="lang-id">Tindakan</span></span>
+            <span class="case-row-text">
+              <span class="lang-ko">위험 상황 사진 촬영 → 고용노동부 산업안전 부서 신고 (☎ 1350) 또는 안전보건공단 상담</span>
+              <span class="lang-en">Photograph hazardous conditions → Report to Labor Ministry safety dept (☎ 1350)</span>
+              <span class="lang-vi">Chụp ảnh tình trạng nguy hiểm → Báo cáo bộ phận an toàn của Bộ Lao động (☎ 1350)</span>
+              <span class="lang-id">Foto kondisi berbahaya → Lapor ke bagian keselamatan Kemenaker (☎ 1350)</span>
+            </span>
+          </div>
+        </div>
+        <div class="case-help">
+          <span>📞</span>
+          <span><strong><span class="lang-ko">도움 요청:</span><span class="lang-en">Get Help:</span><span class="lang-vi">Nhờ giúp đỡ:</span><span class="lang-id">Minta Bantuan:</span></strong>
+          <a href="tel:1350">☎ 1350 고용노동부</a></span>
+        </div>
+      </div>
+
+    </div><!-- /.case-grid -->
+  </div>
+</section>
+
+<!-- ── 기관 연락처 ───────────────────────────────────────────── -->
+<section id="contacts">
+  <div class="container">
+    <span class="section-label">
+      <span class="lang-ko">기관 연락처</span><span class="lang-en">Contacts</span>
+      <span class="lang-vi">Liên hệ</span><span class="lang-id">Kontak</span>
+    </span>
+    <h2 class="section-title">
+      <span class="lang-ko">도움 기관 연락처 — 모두 무료</span>
+      <span class="lang-en">Support Organizations — All Free</span>
+      <span class="lang-vi">Cơ quan hỗ trợ — Tất cả miễn phí</span>
+      <span class="lang-id">Lembaga Bantuan — Semua Gratis</span>
+    </h2>
+    <div class="contact-grid">
+
+      <div class="contact-card">
+        <div>📞</div>
+        <div>
+          <div class="contact-phone">1350</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">고용노동부 고객상담센터</span><span class="lang-en">Ministry of Employment & Labor</span><span class="lang-vi">Bộ Lao động</span><span class="lang-id">Kementerian Tenaga Kerja</span></h4>
+            <p><span class="lang-ko">임금 체불·부당 해고·근로 전반 상담 및 신고</span><span class="lang-en">Wage, dismissal, and general labor complaints</span><span class="lang-vi">Tư vấn và báo cáo về lương, sa thải, lao động</span><span class="lang-id">Konsultasi dan laporan upah, PHK, ketenagakerjaan</span></p>
+            <span class="multilang">🌐 <span class="lang-ko">한·영·중·베트남어 등 다국어</span><span class="lang-en">Korean, English, Chinese, Vietnamese & more</span><span class="lang-vi">Hàn, Anh, Trung, Việt & nhiều hơn</span><span class="lang-id">Korea, Inggris, Cina, Vietnam & lainnya</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>📞</div>
+        <div>
+          <div class="contact-phone">1331</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">국가인권위원회</span><span class="lang-en">National Human Rights Commission</span><span class="lang-vi">Ủy ban Nhân quyền Quốc gia</span><span class="lang-id">Komnas HAM</span></h4>
+            <p><span class="lang-ko">폭행·차별·인권침해 신고 및 상담 (신분 보호)</span><span class="lang-en">Violence, discrimination, human rights violations (identity protected)</span><span class="lang-vi">Bạo lực, phân biệt đối xử, vi phạm nhân quyền (bảo mật danh tính)</span><span class="lang-id">Kekerasan, diskriminasi, pelanggaran HAM (identitas dilindungi)</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>🚔</div>
+        <div>
+          <div class="contact-phone" style="color:var(--red)">112</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">경찰</span><span class="lang-en">Police</span><span class="lang-vi">Cảnh sát</span><span class="lang-id">Polisi</span></h4>
+            <p><span class="lang-ko">폭행·범죄 즉시 신고 — 24시간</span><span class="lang-en">Immediate crime/assault report — 24 hours</span><span class="lang-vi">Báo cáo ngay tội phạm/bạo lực — 24 giờ</span><span class="lang-id">Laporan kejahatan/kekerasan segera — 24 jam</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>🚑</div>
+        <div>
+          <div class="contact-phone" style="color:var(--red)">119</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">소방·응급</span><span class="lang-en">Fire & Emergency</span><span class="lang-vi">Cứu hỏa & Cấp cứu</span><span class="lang-id">Pemadam & Darurat</span></h4>
+            <p><span class="lang-ko">의료 응급 상황 — 24시간</span><span class="lang-en">Medical emergencies — 24 hours</span><span class="lang-vi">Khẩn cấp y tế — 24 giờ</span><span class="lang-id">Kedaruratan medis — 24 jam</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>📞</div>
+        <div>
+          <div class="contact-phone">1345</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">법무부 외국인종합안내센터</span><span class="lang-en">Immigration & Foreigners Info</span><span class="lang-vi">Trung tâm Thông tin Người nước ngoài</span><span class="lang-id">Pusat Info Orang Asing Kemenkumham</span></h4>
+            <p><span class="lang-ko">체류·비자·법률 정보 안내 — 24시간</span><span class="lang-en">Stay, visa, legal info — 24 hours</span><span class="lang-vi">Cư trú, visa, thông tin pháp lý — 24 giờ</span><span class="lang-id">Tinggal, visa, info hukum — 24 jam</span></p>
+            <span class="multilang">🌐 <span class="lang-ko">다국어</span><span class="lang-en">Multilingual</span><span class="lang-vi">Đa ngôn ngữ</span><span class="lang-id">Multibahasa</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div>⚖️</div>
+        <div>
+          <div class="contact-phone">132</div>
+          <div class="contact-info">
+            <h4><span class="lang-ko">대한법률구조공단</span><span class="lang-en">Korea Legal Aid Corporation</span><span class="lang-vi">Đoàn Hỗ trợ Pháp lý Hàn Quốc</span><span class="lang-id">Lembaga Bantuan Hukum Korea</span></h4>
+            <p><span class="lang-ko">무료 법률 상담 (민사·형사·노동)</span><span class="lang-en">Free legal consultation (civil, criminal, labor)</span><span class="lang-vi">Tư vấn pháp lý miễn phí (dân sự, hình sự, lao động)</span><span class="lang-id">Konsultasi hukum gratis (perdata, pidana, ketenagakerjaan)</span></p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <span class="section-label">FAQ</span>
+    <h2 class="section-title">
+      <span class="lang-ko">자주 묻는 질문</span>
+      <span class="lang-en">Frequently Asked Questions</span>
+      <span class="lang-vi">Câu hỏi thường gặp</span>
+      <span class="lang-id">Pertanyaan yang Sering Diajukan</span>
+    </h2>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span><span class="lang-ko">불법 체류 상태인데 신고해도 되나요?</span><span class="lang-en">Can I report even if I am undocumented?</span><span class="lang-vi">Tôi đang cư trú bất hợp pháp, tôi có thể báo cáo không?</span><span class="lang-id">Bisakah saya melapor meski tidak punya dokumen?</span></span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a"><span class="lang-ko">네, 가능합니다. 임금 체불이나 폭행 피해는 체류 신분과 관계없이 신고할 수 있습니다. 고용노동부(1350)와 국가인권위원회(1331)는 신고자의 신분을 직접 이민청에 넘기지 않습니다. 걱정되신다면 먼저 대한법률구조공단(132)에 무료 법률 상담을 받으세요.</span><span class="lang-en">Yes. You can report wage theft or assault regardless of your residency status. The Ministry of Labor (1350) and Human Rights Commission (1331) do not directly report your identity to immigration authorities. If you are worried, call Korea Legal Aid (132) for free legal advice first.</span><span class="lang-vi">Được. Bạn có thể báo cáo về quịt lương hoặc bạo lực bất kể tình trạng cư trú. Bộ Lao động (1350) và Ủy ban Nhân quyền (1331) không trực tiếp báo cáo danh tính của bạn cho cơ quan xuất nhập cảnh. Nếu lo lắng, hãy gọi 132 để được tư vấn pháp lý miễn phí trước.</span><span class="lang-id">Ya, bisa. Anda bisa melaporkan pencurian upah atau kekerasan terlepas dari status kependudukan Anda. Kemenaker (1350) dan Komnas HAM (1331) tidak langsung melaporkan identitas Anda ke imigrasi. Jika khawatir, hubungi Lembaga Bantuan Hukum (132) untuk konsultasi gratis terlebih dahulu.</span></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span><span class="lang-ko">한국어를 못해도 전화할 수 있나요?</span><span class="lang-en">Can I call even if I don't speak Korean?</span><span class="lang-vi">Tôi có thể gọi điện dù không biết tiếng Hàn không?</span><span class="lang-id">Bisakah saya menelepon meski tidak bisa bahasa Korea?</span></span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a"><span class="lang-ko">네. 1350(고용노동부)과 1345(법무부)는 영어, 중국어, 베트남어, 인도네시아어 등 다국어 통역 서비스를 제공합니다. 112(경찰)도 통역 서비스가 연결됩니다.</span><span class="lang-en">Yes. 1350 (Labor Ministry) and 1345 (Justice Ministry) provide multilingual interpretation in English, Chinese, Vietnamese, Indonesian, and more. 112 (Police) also provides interpretation services.</span><span class="lang-vi">Có. Số 1350 (Bộ Lao động) và 1345 (Bộ Tư pháp) cung cấp dịch vụ phiên dịch đa ngôn ngữ bằng tiếng Anh, Trung, Việt, Indonesia và nhiều hơn. Cảnh sát 112 cũng có dịch vụ phiên dịch.</span><span class="lang-id">Ya. 1350 (Kemenaker) dan 1345 (Kemenkumham) menyediakan layanan interpretasi multibahasa dalam bahasa Inggris, Cina, Vietnam, Indonesia, dan lainnya. Polisi 112 juga menyediakan layanan interpretasi.</span></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span><span class="lang-ko">근로계약서가 없어도 신고할 수 있나요?</span><span class="lang-en">Can I report without a written employment contract?</span><span class="lang-vi">Tôi có thể báo cáo dù không có hợp đồng lao động không?</span><span class="lang-id">Bisakah saya melapor tanpa kontrak kerja tertulis?</span></span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a"><span class="lang-ko">네, 가능합니다. 문자 메시지, 급여 입금 내역, 출퇴근 기록, 증인 진술 등 다른 증거로도 신고할 수 있습니다. 오히려 근로계약서를 작성하지 않은 것 자체가 사업주의 법 위반입니다.</span><span class="lang-en">Yes. You can report using other evidence such as text messages, bank transfer records, attendance records, or witness statements. In fact, not providing a written contract is itself a violation by the employer.</span><span class="lang-vi">Được. Bạn có thể báo cáo bằng bằng chứng khác như tin nhắn, bản ghi chuyển khoản ngân hàng, bản ghi chấm công hoặc lời khai của nhân chứng. Trên thực tế, việc không cung cấp hợp đồng là vi phạm pháp luật của chủ lao động.</span><span class="lang-id">Ya. Anda bisa melaporkan menggunakan bukti lain seperti pesan teks, catatan transfer bank, catatan kehadiran, atau pernyataan saksi. Faktanya, tidak memberikan kontrak tertulis itu sendiri merupakan pelanggaran oleh majikan.</span></div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span><span class="lang-ko">신고하면 고용주가 알게 되나요?</span><span class="lang-en">Will my employer find out if I report?</span><span class="lang-vi">Chủ lao động có biết nếu tôi báo cáo không?</span><span class="lang-id">Apakah majikan akan tahu jika saya melapor?</span></span>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="faq-a"><span class="lang-ko">조사 과정에서 사업장 확인이 이루어질 수 있지만, 신고자 보호 원칙에 따라 진행됩니다. 먼저 132(대한법률구조공단)에서 무료 법률 상담을 받고, 신고 절차와 보호 방법을 안내받는 것을 권장합니다.</span><span class="lang-en">The workplace may be checked during the investigation, but reporter protection principles apply. It is recommended to first consult with Korea Legal Aid (132) to understand the reporting process and how you will be protected.</span><span class="lang-vi">Nơi làm việc có thể được kiểm tra trong quá trình điều tra, nhưng các nguyên tắc bảo vệ người tố cáo được áp dụng. Nên tư vấn với Đoàn Hỗ trợ Pháp lý (132) trước để hiểu quy trình và cách bảo vệ.</span><span class="lang-id">Tempat kerja mungkin diperiksa selama investigasi, namun prinsip perlindungan pelapor berlaku. Disarankan untuk berkonsultasi dengan Lembaga Bantuan Hukum (132) terlebih dahulu untuk memahami proses dan perlindungan Anda.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 공유 ──────────────────────────────────────────────────── -->
+<section id="share">
+  <div class="container">
+    <h2>
+      <span class="lang-ko">이 페이지를 공유해주세요</span>
+      <span class="lang-en">Share This Page</span>
+      <span class="lang-vi">Chia sẻ trang này</span>
+      <span class="lang-id">Bagikan Halaman Ini</span>
+    </h2>
+    <p>
+      <span class="lang-ko">주변에 도움이 필요한 외국인 노동자가 있다면 이 페이지를 알려주세요.</span>
+      <span class="lang-en">If you know a foreign worker who needs help, please share this page with them.</span>
+      <span class="lang-vi">Nếu bạn biết lao động nước ngoài cần giúp đỡ, hãy chia sẻ trang này với họ.</span>
+      <span class="lang-id">Jika Anda mengenal pekerja asing yang membutuhkan bantuan, bagikan halaman ini kepada mereka.</span>
+    </p>
+    <div class="share-btns">
+      <button class="share-btn share-btn-main" onclick="sharePage()">
+        📤 <span class="lang-ko">공유하기</span><span class="lang-en">Share</span><span class="lang-vi">Chia sẻ</span><span class="lang-id">Bagikan</span>
+      </button>
+      <button class="share-btn share-btn-copy" onclick="copyLink()">
+        🔗 <span class="lang-ko">링크 복사</span><span class="lang-en">Copy Link</span><span class="lang-vi">Sao chép liên kết</span><span class="lang-id">Salin Tautan</span>
+      </button>
+      <button class="share-btn share-btn-print" onclick="window.print()">
+        🖨️ <span class="lang-ko">인쇄/저장</span><span class="lang-en">Print/Save</span><span class="lang-vi">In/Lưu</span><span class="lang-id">Cetak/Simpan</span>
+      </button>
+    </div>
+    <div id="share-toast" class="share-toast">
+      <span class="lang-ko">✅ 링크가 복사되었습니다!</span>
+      <span class="lang-en">✅ Link copied!</span>
+      <span class="lang-vi">✅ Đã sao chép liên kết!</span>
+      <span class="lang-id">✅ Tautan disalin!</span>
+    </div>
+    <p class="share-note">
+      <span class="lang-ko">※ 이 페이지의 정보가 도움이 필요한 분께 닿을 수 있도록 함께 나눠주세요.</span>
+      <span class="lang-en">※ Please help spread this information to those who need it.</span>
+      <span class="lang-vi">※ Hãy giúp lan truyền thông tin này đến những người cần.</span>
+      <span class="lang-id">※ Tolong bantu sebarkan informasi ini kepada mereka yang membutuhkan.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ── 푸터 ───────────────────────────────────────────────────── -->
+<footer>
+  <strong>알아야 지킨다 — 외국인 노동자를 위한 권리 안내</strong><br>
+  <span class="lang-ko">제작: 팀 이거해조 | 아주대학교 | 김동현, 장진우, 서영우, 정은비, 이예준, 박지훈</span>
+  <span class="lang-en">Made by Team 이거해조 | Ajou University</span>
+  <span class="lang-vi">Sản xuất bởi Nhóm 이거해조 | Đại học Ajou</span>
+  <span class="lang-id">Dibuat oleh Tim 이거해조 | Universitas Ajou</span>
+  <br>
+  <span class="lang-ko">본 페이지의 정보는 한국 근로기준법 및 관련 법령에 근거합니다. 법적 판단이 필요한 사항은 전문가에게 상담하세요.</span>
+  <span class="lang-en">Information on this page is based on Korean labor law. Consult a professional for legal advice.</span>
+  <span class="lang-vi">Thông tin trên trang này dựa trên luật lao động Hàn Quốc. Hãy tham khảo chuyên gia pháp lý khi cần.</span>
+  <span class="lang-id">Informasi di halaman ini berdasarkan hukum ketenagakerjaan Korea. Konsultasikan dengan profesional untuk nasihat hukum.</span>
+</footer>
+
+<script>
+  // ── 햄버거 메뉴 토글 ── NAVIGATION FIX ──────────────────────
+  function toggleMenu() {
+    const links = document.getElementById('nav-links');
+    const btn   = document.getElementById('nav-hamburger');
+    const isOpen = links.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    // 열릴 때 스크롤 잠금 방지 (내부 스크롤 허용)
+    btn.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+  }
+
+  // 메뉴 링크 클릭 시 자동 닫기 — NAVIGATION FIX
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('nav-links').querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        document.getElementById('nav-links').classList.remove('open');
+        document.getElementById('nav-hamburger').classList.remove('open');
+      });
+    });
+  });
+
+  // ── 언어 전환 ──────────────────────────────────────────────────
+  function setLang(lang) {
+    document.body.className = lang;
+    ['ko','en','vi','id'].forEach(l => {
+      document.getElementById('btn-' + l).classList.toggle('active', l === lang);
+    });
+  }
+
+  // ── 상황별 탭 ─────────────────────────────────────────────────
+  function showTab(id) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ── FAQ 토글 ──────────────────────────────────────────────────
+  function toggleFaq(el) {
+    el.closest('.faq-item').classList.toggle('open');
+  }
+
+  // ── 사례 필터 ─────────────────────────────────────────────────
+  function filterCase(type, btn) {
+    document.querySelectorAll('.case-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.case-card').forEach(card => {
+      if (type === 'all' || card.dataset.type === type) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // ── 공유 기능 ─────────────────────────────────────────────────
+  async function sharePage() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: '알아야 지킨다 — 외국인 노동자 권리 안내',
+          text: '한국에서 일하는 외국인 노동자의 권리를 알려주는 페이지입니다.',
+          url: window.location.href
+        });
+      } catch(e) {
+        if (e.name !== 'AbortError') copyLink();
+      }
+    } else {
+      copyLink();
+    }
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const toast = document.getElementById('share-toast');
+      toast.classList.add('visible');
+      setTimeout(() => { toast.classList.remove('visible'); }, 3000);
+    }).catch(() => {
+      // 폴백: execCommand
+      const ta = document.createElement('textarea');
+      ta.value = window.location.href;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const toast = document.getElementById('share-toast');
+      toast.classList.add('visible');
+      setTimeout(() => { toast.classList.remove('visible'); }, 3000);
+    });
+  }
+</script>
+</body>
+</html>
